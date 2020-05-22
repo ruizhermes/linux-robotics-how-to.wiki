@@ -8,6 +8,10 @@
     - One for response 
 
 
+- IMPORTANT:
+    - ROS service blocks program flow
+    - ROS services are useful for designing sequential behaviours
+
 ### Where ROS Services are defined in the ROS file system
 
 - The Service messages are define in the messages package as in 
@@ -27,7 +31,7 @@ rosservice call <service-name>  <arguments-req>
 Simple example of ROS service. A service that converts a measurement in metres to feet. 
 
 File located in: `hrwros_msgs/srv/ConvertMetresToFeet.srv` 
-```
+```python
 float64 measurement_metres # Request field
 ---                        # Demarcation between request and response
 float64 measurement_feet   # Response field
@@ -52,3 +56,17 @@ Once the `CMakelists.txt` file has been modify, we need to rebuild by using the 
 ```
 catkin b
 ```
+
+To check the content of the newly created "service file" we use any of the following ROS commands
+
+```
+$ rossrv show hrwros_msgs/ConvertMetresToFeet
+$ rossrv show hrwros_msgs/ConvertMetresToFeet -r
+```
+
+### ROS Service - code Nomenclature
+
+- **service server** ROS node advertises a ROS service and will be available for all other ROS nodes 
+
+- **service client** ROS node calls a ROS service
+    - sends a request message to the "**service-server**" once the service is available. 
