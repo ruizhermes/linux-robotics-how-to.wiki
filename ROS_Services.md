@@ -117,6 +117,17 @@ $ rossrv show AddTwoInts
 $ rossrv show service_essentials/AddTwoInts -r
 ```
 
+**NOTE**:
+
+- Remember that after compiling the libraries needed for coding are located in the `catkin_ws/devel/include/new_message_generate_directory/`. 
+- Usually there are 3 files generated
+    - For example:
+   ```
+    AddTwoInts.h
+    AddTwoIntsRequest.h
+    AddTwoIntsResponse.h
+   ``` 
+
 ### ROS Service - code Nomenclature
 
 - **service server** ROS node advertises a ROS service and will be available for all other ROS nodes 
