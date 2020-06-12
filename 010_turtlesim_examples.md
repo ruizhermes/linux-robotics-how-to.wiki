@@ -252,37 +252,42 @@ double degree2radians(double angle_in_degree){
 
 ## 3. Sending Robot to a Goal Point
 
-- In this example the robot is sent to a given **goal point (x, y)**. Also it is assumed that there is a distance tolerance to the goal point. 
+- In this example the robot is sent to a given **goal point (x, y)**. Also it is assumed that there is a distance tolerance to the goal point. This distance tolerance threshold means that the robot will be a little be off from the truth goal point. 
 
-- A proportional controller will be used.
+- In order to implement this simple task, a proportional controller will be used. 
 
-#### Equations:
+- The equations implemented in this task are the following:
+
+#### Robot Goal Point Equations:
 
 **Distance:**
 
 <img  src="https://latex.codecogs.com/svg.latex?\large&space;d&space;=&space;\sqrt{(x_g&space;-&space;x_r)^2&space;&plus;&space;(y_g&space;-&space;y_r)^2&space;}" title="\large d = \sqrt{(x_g - x_r)^2 + (y_g - y_r)^2 }" />
 
-<p></p>
+<br />
+<br />
 
 **Linear Velocity Controller:**
 
 <img src="https://latex.codecogs.com/svg.latex?\large&space;v&space;=&space;K_v&space;(\sqrt{(x_g&space;-&space;x_r)^2&space;&plus;&space;(y_g&space;-&space;y_r)^2})&space;=&space;K_v&space;*&space;d" title="\large v = K_v (\sqrt{(x_g - x_r)^2 + (y_g - y_r)^2}) = K_v * d" />
 
-<p></p>
+<br />
+<br />
 
 **Steering Angle**
 
 <img src="https://latex.codecogs.com/svg.latex?\large&space;\theta_{steering}&space;=&space;atan2&space;\left(&space;\frac{y_g&space;-&space;y_r}{x_g&space;-&space;x_r}&space;\right)" title="\large \theta_{steering} = atan2 \left( \frac{y_g - y_r}{x_g - x_r} \right)" />
 
-<p></p>
+<br />
+<br />
 
 **Steering Angle Controller:**
 
 <img src="https://latex.codecogs.com/svg.latex?\large&space;\gamma&space;=&space;K_h&space;\left(&space;\theta_g&space;\circleddash&space;\theta_r&space;\right&space;)&space;,\;&space;\;&space;K_h&space;>&space;0" title="\large \gamma = K_h \left( \theta_g \circleddash \theta_r \right ) ,\; \; K_h > 0" />
 
-<p></p>
-<p></p>
 
+<br />
+<br />
 Where <img src="https://latex.codecogs.com/gif.latex?K_h" title="K_h" /> and <img src="https://latex.codecogs.com/svg.latex?K_v" title="K_v" /> are the controllers gains
 
 
