@@ -288,7 +288,7 @@ double degree2radians(double angle_in_degree){
 
 <br />
 <br />
-Where <img src="https://latex.codecogs.com/gif.latex?K_h" title="K_h" /> and <img src="https://latex.codecogs.com/svg.latex?K_v" title="K_v" /> are the controllers gains
+Where <img src="https://latex.codecogs.com/gif.latex?K_h" title="K_h" /> and <img src="https://latex.codecogs.com/svg.latex?K_v" title="K_v" /> are the controller gains
 
 
 #### Code 
@@ -395,11 +395,12 @@ void poseCallback(const turtlesim::Pose::ConstPtr &pose_message){
 
 double setDesireOrientation(double desired_angle_degree){
 
+    double angular_speed = 10    // 10 degree per second 
     double desired_angle_radians = degree2radians(desired_angle_degree);
     double relative_angle_radians = desired_angle_radians - turtlesim_current_pose.theta;
     bool clockwise = ((relative_angle_radians < 0)?true:false);
     
-    rotate(abs(relative_angle_radians), abs(relative_angle_radians), clockwise);
+    rotate(abs(degree2radians(angular_speed)), abs(relative_angle_radians), clockwise);
 
 }
 
@@ -486,3 +487,65 @@ double degree2radians(double angle_in_degree){
     return angle_in_degree * PI / 180;
 }
 ```
+<br />
+
+## 4. Making the Robot move in Square Path
+
+- Having developed the above functions for go to a goal, rotate and desired angle; we can use them to make the robot navigate in a square pattern. 
+
+- First, the robot will go to a desired position then it will rotate to 0 degrees and follow a straight line, then will be rotated 90 degrees and follow a straight line, repeating this pattern multiple times. 
+
+- This example is a simple one to grasp the concepts of moving the robot around. There are better implementations, but they will not be cover here.
+
+
+### Function Code
+
+- Since we are re-using the code already developed, only move in a square function will be shown here. For full code go [here](https://github.com/ruizhermes/linux-robotics-how-to/tree/master/CPP_code/turtlesim_manipulation/003_turtlesim_go_to_goal).
+
+
+```c++
+void moveInSquare(){
+
+    ros::Rate loop(10);
+    turtlesim::Pose robot_pose;
+    
+    // cammanding the robot to go to a specific location (x0, y0)
+    robot_pose.x = 1;
+    robot_pose.y = 1;
+    robot_pose.theta = 0;
+    double distance_tolerance = 0.01;
+
+    moveGoal(robot_pose, distance_tolerance);
+    loop.sleep();
+    
+    // Putting the robot to a desired orientation
+    // in degrees
+    setDesireOrientation(0);
+    loop.sleep();
+
+    // now we can instruct the robot to move in straight line
+    // to a desired location using the function move()
+
+    move(2, 9, true);
+    loop.sleep();
+    setDesireOrientation(90);
+    loop.sleep();
+
+    move(2, 9, true );
+    loop.sleep();
+    setDesireOrientation(180);
+
+    move(2,9, true);
+    loop.sleep();
+    setDesireOrientation(270);
+
+    move(2, 9, true);
+    loop.sleep();
+    setDesireOrientation(0);
+    
+}
+```
+The outcome of implementing this function should look something like the following image.
+
+![turtlesim square](images/turtlesim_examples/turtlesim_square_001.png)
+
